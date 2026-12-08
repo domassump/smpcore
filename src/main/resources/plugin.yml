@@ -1,0 +1,40 @@
+name: SMPCore
+main: com.smp.core.SMPPlugin
+version: ${version}
+api-version: '1.21'
+description: Economia, loja, venda, homes, kits com missoes, ranks e picareta 3x3
+commands:
+  money:
+    description: Mostra seu dinheiro
+    aliases: [bal, saldo, dinheiro]
+  pay:
+    description: Envia dinheiro para outro jogador
+    aliases: [pagar]
+  eco:
+    description: Administracao da economia
+  rank:
+    description: Ver ranks ou definir o rank de alguem
+    aliases: [ranks]
+  sethome:
+    description: Define uma home
+  home:
+    description: Teleporta para uma home
+  delhome:
+    description: Apaga uma home
+  homes:
+    description: Lista suas homes
+  shop:
+    description: Abre a loja
+    aliases: [loja]
+  sell:
+    description: Vende itens
+    aliases: [vender]
+  kit:
+    description: Kits e missoes
+    aliases: [kits, missoes]
+  smp:
+    description: Comandos de administracao do SMPCore
+permissions:
+  smp.admin:
+    description: Administrador do SMPCore
+    default: op

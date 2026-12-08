@@ -1,0 +1,329 @@
+# ===================================================================
+#  SMPCore - configuracao  (use /smp reload para recarregar)
+#  Cores: &a verde, &c vermelho, &6 dourado, &b azul, &7 cinza, &f branco
+# ===================================================================
+
+dinheiro-inicial: 5000        # quanto cada jogador novo recebe (R$)
+
+placar:
+  titulo: "&6&lSMP AMIGOS"
+  rodape: "&7seu-ip-aqui"
+
+home:
+  espera-segundos: 3          # tempo parado antes de teleportar
+
+picareta:
+  horas: 24                   # a picareta 3x3 se autodestroi depois disso
+
+# ---------------------------------------------------------------- RANKS
+# (quem define o rank e o admin: /rank set <jogador> <normal|vip|plus|elite>)
+ranks:
+  normal:
+    homes: 2
+    bonus-venda: 0
+  vip:
+    homes: 4
+    bonus-venda: 10
+  plus:
+    homes: 6
+    bonus-venda: 25
+  elite:
+    homes: 10
+    bonus-venda: 50
+
+# ---------------------------------------------------------------- LOJA (/shop)
+# Cada item: item, quantidade, preco.   "especial: PICARETA_3X3" = picareta 3x3.
+loja:
+  categorias:
+    blocos:
+      nome: "&aBlocos"
+      icone: GRASS_BLOCK
+      itens:
+        - {item: STONE, quantidade: 64, preco: 400}
+        - {item: COBBLESTONE, quantidade: 64, preco: 300}
+        - {item: OAK_LOG, quantidade: 64, preco: 600}
+        - {item: SPRUCE_LOG, quantidade: 64, preco: 600}
+        - {item: BIRCH_LOG, quantidade: 64, preco: 600}
+        - {item: DIRT, quantidade: 64, preco: 150}
+        - {item: SAND, quantidade: 64, preco: 300}
+        - {item: GRAVEL, quantidade: 64, preco: 250}
+        - {item: GLASS, quantidade: 64, preco: 500}
+        - {item: BRICKS, quantidade: 64, preco: 1500}
+        - {item: STONE_BRICKS, quantidade: 64, preco: 900}
+        - {item: DEEPSLATE, quantidade: 64, preco: 900}
+        - {item: QUARTZ_BLOCK, quantidade: 64, preco: 3000}
+        - {item: WHITE_WOOL, quantidade: 64, preco: 1200}
+        - {item: OBSIDIAN, quantidade: 16, preco: 2500}
+        - {item: GLOWSTONE, quantidade: 32, preco: 2500}
+    ferramentas:
+      nome: "&bFerramentas"
+      icone: DIAMOND_PICKAXE
+      itens:
+        - {item: IRON_PICKAXE, quantidade: 1, preco: 1500}
+        - {item: IRON_AXE, quantidade: 1, preco: 1500}
+        - {item: IRON_SHOVEL, quantidade: 1, preco: 800}
+        - {item: IRON_SWORD, quantidade: 1, preco: 1200}
+        - {item: DIAMOND_PICKAXE, quantidade: 1, preco: 8000}
+        - {item: DIAMOND_AXE, quantidade: 1, preco: 8000}
+        - {item: DIAMOND_SHOVEL, quantidade: 1, preco: 4500}
+        - {item: DIAMOND_SWORD, quantidade: 1, preco: 6500}
+        - {item: DIAMOND_HOE, quantidade: 1, preco: 3500}
+        - {item: BOW, quantidade: 1, preco: 1500}
+        - {item: CROSSBOW, quantidade: 1, preco: 2000}
+        - {item: ARROW, quantidade: 64, preco: 1000}
+        - {item: SHIELD, quantidade: 1, preco: 1500}
+        - {item: FISHING_ROD, quantidade: 1, preco: 800}
+        - {item: SHEARS, quantidade: 1, preco: 600}
+        - {item: BUCKET, quantidade: 1, preco: 700}
+        - {item: WATER_BUCKET, quantidade: 1, preco: 900}
+    armaduras:
+      nome: "&9Armaduras"
+      icone: DIAMOND_CHESTPLATE
+      itens:
+        - {item: IRON_HELMET, quantidade: 1, preco: 2500}
+        - {item: IRON_CHESTPLATE, quantidade: 1, preco: 4000}
+        - {item: IRON_LEGGINGS, quantidade: 1, preco: 3500}
+        - {item: IRON_BOOTS, quantidade: 1, preco: 2000}
+        - {item: DIAMOND_HELMET, quantidade: 1, preco: 12000}
+        - {item: DIAMOND_CHESTPLATE, quantidade: 1, preco: 20000}
+        - {item: DIAMOND_LEGGINGS, quantidade: 1, preco: 17000}
+        - {item: DIAMOND_BOOTS, quantidade: 1, preco: 10000}
+        - {item: TURTLE_HELMET, quantidade: 1, preco: 9000}
+        - {item: ELYTRA, quantidade: 1, preco: 250000}
+    comidas:
+      nome: "&6Comidas"
+      icone: COOKED_BEEF
+      itens:
+        - {item: BREAD, quantidade: 32, preco: 800}
+        - {item: COOKED_BEEF, quantidade: 32, preco: 1500}
+        - {item: COOKED_PORKCHOP, quantidade: 32, preco: 1500}
+        - {item: COOKED_CHICKEN, quantidade: 32, preco: 1200}
+        - {item: COOKED_SALMON, quantidade: 32, preco: 1400}
+        - {item: BAKED_POTATO, quantidade: 32, preco: 900}
+        - {item: PUMPKIN_PIE, quantidade: 16, preco: 1000}
+        - {item: GOLDEN_CARROT, quantidade: 16, preco: 2500}
+        - {item: GOLDEN_APPLE, quantidade: 4, preco: 8000}
+        - {item: ENCHANTED_GOLDEN_APPLE, quantidade: 1, preco: 90000}
+        - {item: CAKE, quantidade: 1, preco: 1000}
+    minerios:
+      nome: "&dMinérios e recursos"
+      icone: DIAMOND
+      itens:
+        - {item: COAL, quantidade: 64, preco: 1500}
+        - {item: IRON_INGOT, quantidade: 64, preco: 5000}
+        - {item: GOLD_INGOT, quantidade: 64, preco: 8000}
+        - {item: COPPER_INGOT, quantidade: 64, preco: 2000}
+        - {item: DIAMOND, quantidade: 16, preco: 9000}
+        - {item: EMERALD, quantidade: 16, preco: 6000}
+        - {item: LAPIS_LAZULI, quantidade: 64, preco: 3000}
+        - {item: REDSTONE, quantidade: 64, preco: 2500}
+        - {item: QUARTZ, quantidade: 64, preco: 2500}
+        - {item: NETHERITE_INGOT, quantidade: 1, preco: 120000}
+        - {item: ENDER_PEARL, quantidade: 16, preco: 4000}
+        - {item: BLAZE_ROD, quantidade: 16, preco: 3500}
+        - {item: EXPERIENCE_BOTTLE, quantidade: 32, preco: 4000}
+    redstone:
+      nome: "&cRedstone e utilidades"
+      icone: REDSTONE
+      itens:
+        - {item: PISTON, quantidade: 8, preco: 1500}
+        - {item: STICKY_PISTON, quantidade: 8, preco: 2500}
+        - {item: OBSERVER, quantidade: 8, preco: 1500}
+        - {item: HOPPER, quantidade: 8, preco: 2000}
+        - {item: DISPENSER, quantidade: 4, preco: 1000}
+        - {item: TNT, quantidade: 16, preco: 3000}
+        - {item: SLIME_BLOCK, quantidade: 8, preco: 3000}
+        - {item: CHEST, quantidade: 8, preco: 800}
+        - {item: ENDER_CHEST, quantidade: 1, preco: 6000}
+        - {item: SHULKER_BOX, quantidade: 1, preco: 40000}
+        - {item: ANVIL, quantidade: 1, preco: 2500}
+        - {item: ENCHANTING_TABLE, quantidade: 1, preco: 8000}
+        - {item: BOOKSHELF, quantidade: 15, preco: 4500}
+        - {item: BEACON, quantidade: 1, preco: 180000}
+    especiais:
+      nome: "&6&lEspeciais"
+      icone: NETHERITE_PICKAXE
+      itens:
+        - {especial: PICARETA_3X3, nome: "&6&lPicareta 3x3", preco: 500000}
+        - {item: TOTEM_OF_UNDYING, quantidade: 1, preco: 40000}
+        - {item: ELYTRA, quantidade: 1, preco: 250000}
+        - {item: FIREWORK_ROCKET, quantidade: 64, preco: 6000}
+        - {item: NAME_TAG, quantidade: 1, preco: 3000}
+        - {item: SADDLE, quantidade: 1, preco: 5000}
+        - {item: TRIDENT, quantidade: 1, preco: 90000}
+        - {item: MACE, quantidade: 1, preco: 200000}
+
+# ---------------------------------------------------------------- VENDER (/sell)
+# Preco por unidade. Itens com nome/encantamento NAO sao vendidos.
+vender:
+  COBBLESTONE: 1.5
+  STONE: 2
+  DEEPSLATE: 2
+  COBBLED_DEEPSLATE: 2
+  DIRT: 0.5
+  SAND: 1
+  GRAVEL: 1
+  OAK_LOG: 3
+  SPRUCE_LOG: 3
+  BIRCH_LOG: 3
+  JUNGLE_LOG: 3
+  ACACIA_LOG: 3
+  DARK_OAK_LOG: 3
+  COAL: 8
+  RAW_IRON: 10
+  IRON_INGOT: 14
+  RAW_GOLD: 14
+  GOLD_INGOT: 20
+  RAW_COPPER: 3
+  COPPER_INGOT: 5
+  DIAMOND: 300
+  EMERALD: 150
+  LAPIS_LAZULI: 12
+  REDSTONE: 8
+  QUARTZ: 10
+  NETHERITE_SCRAP: 2500
+  ANCIENT_DEBRIS: 3000
+  NETHERITE_INGOT: 12000
+  DIAMOND_BLOCK: 2700
+  EMERALD_BLOCK: 1350
+  GOLD_BLOCK: 180
+  IRON_BLOCK: 126
+  OBSIDIAN: 30
+  GLOWSTONE_DUST: 12
+  WHEAT: 3
+  CARROT: 3
+  POTATO: 3
+  BEETROOT: 3
+  SUGAR_CANE: 3
+  PUMPKIN: 5
+  MELON_SLICE: 2
+  COCOA_BEANS: 4
+  NETHER_WART: 6
+  BEEF: 5
+  PORKCHOP: 5
+  CHICKEN: 4
+  MUTTON: 5
+  COOKED_BEEF: 12
+  COOKED_PORKCHOP: 12
+  COOKED_CHICKEN: 10
+  ROTTEN_FLESH: 1
+  BONE: 3
+  STRING: 4
+  GUNPOWDER: 12
+  SPIDER_EYE: 4
+  SLIME_BALL: 10
+  ENDER_PEARL: 60
+  BLAZE_ROD: 60
+  GHAST_TEAR: 200
+  PRISMARINE_SHARD: 6
+  KELP: 1
+  FEATHER: 2
+  LEATHER: 5
+  SUGAR: 2
+
+# ---------------------------------------------------------------- MISSOES
+# tipo: BREAK (quebrar blocos), KILL (matar mobs), PLAYTIME (minutos jogados), SELL (R$ ganhos vendendo)
+missoes:
+  minerador:
+    nome: "Minerador: quebre 3000 pedras"
+    tipo: BREAK
+    alvos: [STONE, DEEPSLATE, COBBLESTONE, COBBLED_DEEPSLATE]
+    quantidade: 3000
+  diamantes:
+    nome: "Caçador de diamantes: 48 minérios"
+    tipo: BREAK
+    alvos: [DIAMOND_ORE, DEEPSLATE_DIAMOND_ORE]
+    quantidade: 48
+  detritos:
+    nome: "Nether: 16 detritos antigos"
+    tipo: BREAK
+    alvos: [ANCIENT_DEBRIS]
+    quantidade: 16
+  cacador:
+    nome: "Caçador: mate 150 monstros"
+    tipo: KILL
+    alvos: [ZOMBIE, SKELETON, CREEPER, SPIDER, ENDERMAN, WITCH]
+    quantidade: 150
+  tempo:
+    nome: "Veterano: jogue 5 horas"
+    tipo: PLAYTIME
+    quantidade: 300
+  vendedor:
+    nome: "Comerciante: ganhe R$ 250.000 vendendo"
+    tipo: SELL
+    quantidade: 250000
+
+# ---------------------------------------------------------------- KITS (/kit)
+# itens: "MATERIAL:quantidade[:ENCANTO=nivel;ENCANTO=nivel]"
+# unico: true = so pode resgatar 1 vez. recarga-horas = tempo para pegar de novo.
+kits:
+  iniciante:
+    nome: "&aKit Iniciante"
+    icone: WOODEN_PICKAXE
+    recarga-horas: 24
+    rank: NORMAL
+    dinheiro: 1000
+    itens:
+      - "IRON_SWORD:1"
+      - "IRON_PICKAXE:1"
+      - "IRON_AXE:1"
+      - "COOKED_BEEF:32"
+      - "TORCH:32"
+  vip:
+    nome: "&a&lKit VIP"
+    icone: DIAMOND_SWORD
+    recarga-horas: 24
+    rank: VIP
+    dinheiro: 5000
+    itens:
+      - "DIAMOND_SWORD:1:SHARPNESS=2;UNBREAKING=2"
+      - "DIAMOND_PICKAXE:1:EFFICIENCY=3;UNBREAKING=2"
+      - "COOKED_BEEF:64"
+      - "GOLDEN_APPLE:2"
+  plus:
+    nome: "&b&lKit PLUS"
+    icone: DIAMOND_CHESTPLATE
+    recarga-horas: 24
+    rank: PLUS
+    dinheiro: 15000
+    itens:
+      - "DIAMOND_HELMET:1:PROTECTION=3;UNBREAKING=3"
+      - "DIAMOND_CHESTPLATE:1:PROTECTION=3;UNBREAKING=3"
+      - "DIAMOND_LEGGINGS:1:PROTECTION=3;UNBREAKING=3"
+      - "DIAMOND_BOOTS:1:PROTECTION=3;UNBREAKING=3"
+      - "GOLDEN_APPLE:4"
+      - "EXPERIENCE_BOTTLE:32"
+  elite:
+    nome: "&6&lKit ELITE"
+    icone: NETHERITE_INGOT
+    recarga-horas: 24
+    rank: ELITE
+    dinheiro: 50000
+    itens:
+      - "NETHERITE_INGOT:2"
+      - "DIAMOND_BLOCK:4"
+      - "ENCHANTED_GOLDEN_APPLE:1"
+      - "FIREWORK_ROCKET:64"
+      - "EXPERIENCE_BOTTLE:64"
+  netherite_armadura:
+    nome: "&8&lKit Netherite: Armadura"
+    icone: NETHERITE_CHESTPLATE
+    unico: true
+    rank: NORMAL
+    missoes: [minerador, diamantes, tempo]
+    itens:
+      - "NETHERITE_HELMET:1:PROTECTION=4;UNBREAKING=3;MENDING=1"
+      - "NETHERITE_CHESTPLATE:1:PROTECTION=4;UNBREAKING=3;MENDING=1"
+      - "NETHERITE_LEGGINGS:1:PROTECTION=4;UNBREAKING=3;MENDING=1"
+      - "NETHERITE_BOOTS:1:PROTECTION=4;UNBREAKING=3;MENDING=1"
+  netherite_ferramentas:
+    nome: "&8&lKit Netherite: Armas e Ferramentas"
+    icone: NETHERITE_SWORD
+    unico: true
+    rank: NORMAL
+    missoes: [cacador, detritos, vendedor]
+    itens:
+      - "NETHERITE_SWORD:1:SHARPNESS=4;UNBREAKING=3;MENDING=1"
+      - "NETHERITE_PICKAXE:1:EFFICIENCY=4;UNBREAKING=3;MENDING=1"
+      - "NETHERITE_AXE:1:EFFICIENCY=4;UNBREAKING=3;MENDING=1"
+      - "NETHERITE_SHOVEL:1:EFFICIENCY=4;UNBREAKING=3;MENDING=1"
