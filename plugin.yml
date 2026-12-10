@@ -45,6 +45,14 @@ commands:
   rtp:
     description: Teleporte aleatorio (mundo, nether ou end)
     aliases: [wild]
+  perfil:
+    description: Mostra o perfil de um jogador
+    aliases: [profile, stats]
+  afk:
+    description: Area AFK - ganhe pontos e troque por spawners
+  vip:
+    description: Da/tira VIP, PLUS, ELITE por um tempo (admin)
+    aliases: [darvip]
   smp:
     description: Comandos de administracao do SMPCore
 permissions:

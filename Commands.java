@@ -54,6 +54,9 @@ public final class Commands implements CommandExecutor, TabCompleter {
                 if (p != null) Menus.openRtp(p);
             }
             case "ah" -> ah(s, a);
+            case "perfil" -> perfil(s, a);
+            case "afk" -> afk(s, a);
+            case "vip" -> vip(s, a);
             case "vender" -> venderAh(s, a);
             case "pvp" -> {
                 Player p = player(s);
@@ -160,6 +163,7 @@ public final class Commands implements CommandExecutor, TabCompleter {
                 return;
             }
             d.rank = r;
+            d.rankExpires = 0;
             msg(s, "&aRank de &f" + d.name + " &aagora é " + r.colored());
             Player t = Bukkit.getPlayerExact(d.name);
             if (t != null) msg(t, "&aSeu rank agora é " + r.colored() + "&a!");
@@ -295,6 +299,81 @@ public final class Commands implements CommandExecutor, TabCompleter {
         }, sec * 20L);
     }
 
+    // ------------------------------------------------------------ perfil / afk / vip
+    private void perfil(CommandSender s, String[] a) {
+        Player p = player(s);
+        if (p == null) return;
+        PlayerData d = a.length == 0 ? pl.data().get(p) : pl.data().byName(a[0]);
+        if (d == null) {
+            msg(s, "&cJogador não encontrado.");
+            return;
+        }
+        Menus.openProfile(p, d);
+    }
+
+    private void afk(CommandSender s, String[] a) {
+        Player p = player(s);
+        if (p == null) return;
+        if (a.length >= 1 && a[0].equalsIgnoreCase("loja")) {
+            Menus.openAfkShop(p);
+            return;
+        }
+        if (a.length >= 1 && (a[0].equalsIgnoreCase("pontos") || a[0].equalsIgnoreCase("saldo"))) {
+            msg(s, "&7Seus pontos AFK: &b" + pl.data().get(p).afkPoints);
+            return;
+        }
+        if (a.length >= 1 && a[0].equalsIgnoreCase("sair")) {
+            if (pl.afk().inArea(p)) pl.afk().leave(p);
+            else msg(s, "&cVocê não está na área AFK.");
+            return;
+        }
+        pl.afk().toggle(p);
+    }
+
+    private void vip(CommandSender s, String[] a) {
+        if (!s.hasPermission("smp.admin")) {
+            msg(s, "&cSem permissão.");
+            return;
+        }
+        if (a.length == 0) {
+            msg(s, "&7Use: /vip dar <jogador> <vip|plus|elite|dono> <tempo|perm>  &8(ex.: 30d, 12h, 90min, 1mes, perm)");
+            msg(s, "&7     /vip tirar <jogador>   |   /vip ver <jogador>");
+            return;
+        }
+        String sub = a[0].toLowerCase(Locale.ROOT);
+        if (a.length < 2) {
+            msg(s, "&cFalta o nome do jogador.");
+            return;
+        }
+        PlayerData d = pl.data().byName(a[1]);
+        if (d == null) {
+            msg(s, "&cJogador não encontrado (ele precisa já ter entrado no servidor).");
+            return;
+        }
+        switch (sub) {
+            case "dar", "give" -> {
+                if (a.length < 4) {
+                    msg(s, "&cUse: /vip dar <jogador> <vip|plus|elite|dono> <tempo|perm>");
+                    return;
+                }
+                Rank r = Rank.parse(a[2]);
+                long dur = Vip.parseDuration(a[3]);
+                if (r == null || r == Rank.NORMAL) {
+                    msg(s, "&cRank inválido. Use vip, plus, elite ou dono.");
+                    return;
+                }
+                if (dur < 0) {
+                    msg(s, "&cTempo inválido. Exemplos: 30d, 12h, 90min, 2sem, 1mes, 1ano ou perm.");
+                    return;
+                }
+                pl.vip().give(s, d, r, dur);
+            }
+            case "tirar", "remove" -> pl.vip().remove(s, d);
+            case "ver", "info" -> msg(s, "&f" + d.name + "&7: " + d.rank.colored() + " &7- assinatura: " + pl.vip().remainingText(d));
+            default -> msg(s, "&cUse dar, tirar ou ver.");
+        }
+    }
+
     // ------------------------------------------------------------ leilão
     private void ah(CommandSender s, String[] a) {
         Player p = player(s);
@@ -409,6 +488,9 @@ public final class Commands implements CommandExecutor, TabCompleter {
                 case "sell" -> out.addAll(List.of("hand", "all"));
                 case "smp" -> out.addAll(List.of("reload", "save", "lobby", "givepick"));
                 case "ah" -> out.addAll(List.of("vender", "meus"));
+                case "afk" -> out.addAll(List.of("loja", "pontos", "sair"));
+                case "vip" -> out.addAll(List.of("dar", "tirar", "ver"));
+                case "perfil" -> Bukkit.getOnlinePlayers().forEach(pl2 -> out.add(pl2.getName()));
                 case "kit" -> out.addAll(pl.kits().all().keySet());
                 case "pay", "money" -> Bukkit.getOnlinePlayers().forEach(pl2 -> out.add(pl2.getName()));
                 case "home", "delhome" -> {
@@ -418,6 +500,12 @@ public final class Commands implements CommandExecutor, TabCompleter {
             }
         } else if (a.length == 2 && (n.equals("eco") || n.equals("rank") || (n.equals("smp") && a[0].equalsIgnoreCase("givepick")))) {
             Bukkit.getOnlinePlayers().forEach(pl2 -> out.add(pl2.getName()));
+        } else if (a.length == 2 && n.equals("vip")) {
+            Bukkit.getOnlinePlayers().forEach(pl2 -> out.add(pl2.getName()));
+        } else if (a.length == 3 && n.equals("vip")) {
+            out.addAll(List.of("vip", "plus", "elite", "dono"));
+        } else if (a.length == 4 && n.equals("vip")) {
+            out.addAll(List.of("7d", "30d", "1mes", "perm"));
         } else if (a.length == 3 && n.equals("rank")) {
             for (Rank r : Rank.values()) out.add(r.name().toLowerCase(Locale.ROOT));
         }

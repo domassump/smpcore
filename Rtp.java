@@ -48,6 +48,7 @@ public final class Rtp {
     }
 
     public void go(Player p, String key) {
+        if (pl.combat().blocked(p)) return;
         long now = System.currentTimeMillis();
         long wait = pl.getConfig().getLong("rtp.espera-segundos", 30) * 1000L;
         Long last = cooldown.get(p.getUniqueId());

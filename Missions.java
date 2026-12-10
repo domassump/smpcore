@@ -32,14 +32,17 @@ public final class Missions {
         return defs.get(id);
     }
 
+    public long raw(PlayerData d, Def m) {
+        return switch (m.type()) {
+            case "PLAYTIME" -> d.playSeconds / 60;
+            case "SELL" -> d.sellEarned;
+            default -> d.missions.getOrDefault(m.id(), 0L);
+        };
+    }
+
     public long progress(PlayerData d, Def m) {
-        long v;
-        switch (m.type()) {
-            case "PLAYTIME" -> v = d.playSeconds / 60;
-            case "SELL" -> v = d.sellEarned;
-            default -> v = d.missions.getOrDefault(m.id(), 0L);
-        }
-        return Math.min(v, m.amount());
+        long v = raw(d, m) - d.missionBase.getOrDefault(m.id(), 0L);
+        return Math.max(0, Math.min(v, m.amount()));
     }
 
     public boolean done(PlayerData d, Def m) {

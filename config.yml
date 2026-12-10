@@ -3,7 +3,7 @@
 #  Cores: &a verde, &c vermelho, &6 dourado, &b azul, &7 cinza, &f branco
 # ===================================================================
 
-config-versao: 3              # NAO mexa (o plugin usa para atualizar a config sozinho)
+config-versao: 4              # NAO mexa (o plugin usa para atualizar a config sozinho)
 
 dinheiro-inicial: 10000       # quanto cada jogador novo recebe (R$)
 venda-multiplicador: 1.0      # 1.0 = normal | 1.5 = vende 50% mais caro em tudo
@@ -104,6 +104,41 @@ lobby:
     - "&7para ganhar netherite!"
     - ""
     - "&7Sem PvP e sem construir no lobby."
+
+# ---------------------------------------------------------------- AFK (/afk)
+# A area AFK fica no lobby: ninguem ataca ninguem la. Ganha pontos parado; troca por spawners.
+afk:
+  pontos-por-minuto: 1
+  custo-spawner: 100           # pontos para trocar por 1 spawner
+  spawners:                    # mobs disponiveis na troca (/afk loja)
+    - ZOMBIE
+    - SKELETON
+    - SPIDER
+    - CREEPER
+    - PIG
+    - COW
+    - CHICKEN
+    - SHEEP
+    - BLAZE
+    - IRON_GOLEM
+    - ENDERMAN
+    - WITCH
+  painel:
+    - "&b&lAREA AFK"
+    - ""
+    - "&7Aqui ninguem ataca ninguem."
+    - "&7Fique parado e ganhe &f1 ponto por minuto&7."
+    - "&7Com &f100 pontos &7voce escolhe um &6spawner&7."
+    - ""
+    - "&f/afk loja &7- trocar pontos por spawner"
+    - "&f/afk pontos &7- ver seus pontos"
+    - "&f/afk &7- sair da area AFK"
+
+# ---------------------------------------------------------------- COMBATE
+# Depois de bater/apanhar de outro jogador, os comandos abaixo ficam bloqueados.
+combate:
+  segundos: 30
+  comandos-bloqueados: [shop, pvp, ah, kit, rtp, home, spawn, afk]
 
 # ---------------------------------------------------------------- LOJA (/shop e /pvp)
 # Cada item: item, quantidade: 1, preco = PRECO DE 1 UNIDADE (o jogador escolhe quantas quer).
@@ -550,7 +585,65 @@ vender:
 
 # ---------------------------------------------------------------- MISSOES
 # tipo: BREAK (quebrar blocos), KILL (matar mobs), PLAYTIME (minutos jogados), SELL (R$ ganhos vendendo)
+# alvos vazio = qualquer bloco/mob. Missoes dos kits DIARIOS recomecam toda vez que voce resgata o kit.
 missoes:
+  # ---- Kit Iniciante
+  ini_blocos:
+    nome: "Quebre 100 blocos"
+    tipo: BREAK
+    quantidade: 100
+  ini_mobs:
+    nome: "Mate 10 mobs"
+    tipo: KILL
+    quantidade: 10
+  # ---- Kit VIP
+  vip_blocos:
+    nome: "Quebre 500 blocos"
+    tipo: BREAK
+    quantidade: 500
+  vip_mobs:
+    nome: "Mate 40 mobs"
+    tipo: KILL
+    quantidade: 40
+  vip_tempo:
+    nome: "Jogue 1 hora"
+    tipo: PLAYTIME
+    quantidade: 60
+  # ---- Kit PLUS
+  plus_minerios:
+    nome: "Quebre 12 minérios raros"
+    tipo: BREAK
+    alvos: [DIAMOND_ORE, DEEPSLATE_DIAMOND_ORE, EMERALD_ORE, DEEPSLATE_EMERALD_ORE, ANCIENT_DEBRIS]
+    quantidade: 12
+  plus_mobs:
+    nome: "Mate 80 monstros"
+    tipo: KILL
+    alvos: [ZOMBIE, SKELETON, CREEPER, SPIDER, ENDERMAN, WITCH]
+    quantidade: 80
+  plus_venda:
+    nome: "Ganhe R$ 100.000 vendendo"
+    tipo: SELL
+    quantidade: 100000
+  # ---- Kit ELITE
+  elite_minerios:
+    nome: "Quebre 24 minérios raros"
+    tipo: BREAK
+    alvos: [DIAMOND_ORE, DEEPSLATE_DIAMOND_ORE, EMERALD_ORE, DEEPSLATE_EMERALD_ORE, ANCIENT_DEBRIS]
+    quantidade: 24
+  elite_mobs:
+    nome: "Mate 150 monstros"
+    tipo: KILL
+    alvos: [ZOMBIE, SKELETON, CREEPER, SPIDER, ENDERMAN, WITCH]
+    quantidade: 150
+  elite_tempo:
+    nome: "Jogue 2 horas"
+    tipo: PLAYTIME
+    quantidade: 120
+  elite_venda:
+    nome: "Ganhe R$ 300.000 vendendo"
+    tipo: SELL
+    quantidade: 300000
+  # ---- Kits Netherite (unicos)
   minerador:
     nome: "Minerador: quebre 3000 pedras"
     tipo: BREAK
@@ -581,14 +674,15 @@ missoes:
     quantidade: 600000
 
 # ---------------------------------------------------------------- KITS (/kit)
-# itens: "MATERIAL:quantidade[:ENCANTO=nivel;ENCANTO=nivel]"
-# unico: true = so pode resgatar 1 vez. recarga-horas = tempo para pegar de novo.
+# TODOS os kits exigem missoes. itens: "MATERIAL:quantidade[:ENCANTO=nivel;ENCANTO=nivel]"
+# unico: true = so 1 vez. recarga-horas = tempo para pegar de novo (as missoes recomecam).
 kits:
   iniciante:
     nome: "&aKit Iniciante"
     icone: WOODEN_PICKAXE
     recarga-horas: 24
     rank: NORMAL
+    missoes: [ini_blocos, ini_mobs]
     dinheiro: 1000
     itens:
       - "IRON_SWORD:1"
@@ -601,6 +695,7 @@ kits:
     icone: DIAMOND_SWORD
     recarga-horas: 24
     rank: VIP
+    missoes: [vip_blocos, vip_mobs, vip_tempo]
     dinheiro: 5000
     itens:
       - "DIAMOND_SWORD:1:SHARPNESS=2;UNBREAKING=2"
@@ -612,6 +707,7 @@ kits:
     icone: DIAMOND_CHESTPLATE
     recarga-horas: 24
     rank: PLUS
+    missoes: [plus_minerios, plus_mobs, plus_venda]
     dinheiro: 15000
     itens:
       - "DIAMOND_HELMET:1:PROTECTION=3;UNBREAKING=3"
@@ -625,6 +721,7 @@ kits:
     icone: NETHERITE_INGOT
     recarga-horas: 24
     rank: ELITE
+    missoes: [elite_minerios, elite_mobs, elite_tempo, elite_venda]
     dinheiro: 50000
     itens:
       - "NETHERITE_INGOT:2"

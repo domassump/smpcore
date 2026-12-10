@@ -61,6 +61,12 @@ public final class KitManager {
         }
         if (k.money() > 0) d.money += k.money();
         d.kitNext.put(k.id(), k.once() ? Long.MAX_VALUE : now + k.cooldownMs());
+        if (!k.once()) {                         // kit diário: refaça as missões para pegar de novo
+            for (String mid : k.missions()) {
+                Missions.Def m = ms.get(mid);
+                if (m != null) d.missionBase.put(mid, ms.raw(d, m));
+            }
+        }
         return null;
     }
 

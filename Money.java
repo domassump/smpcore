@@ -82,5 +82,14 @@ public final class Money {
         return s + "s";
     }
 
+    /** 90000 -> "1d 1h" | 3725 -> "1h 2m" */
+    public static String timeLong(long seconds) {
+        long d = seconds / 86400, h = (seconds % 86400) / 3600, m = (seconds % 3600) / 60;
+        if (d > 0) return d + "d " + h + "h";
+        if (h > 0) return h + "h " + m + "m";
+        if (m > 0) return m + "m";
+        return Math.max(0, seconds) + "s";
+    }
+
     private Money() {}
 }

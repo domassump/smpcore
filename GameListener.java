@@ -24,6 +24,7 @@ public final class GameListener implements Listener {
         PlayerData d = pl.data().get(p);
         pl.board().join(p);
         pl.ah().deliverPending(p);
+        pl.vip().tick();
         String mode = pl.getConfig().getString("lobby.ao-entrar", "primeira-vez");
         boolean go = mode.equalsIgnoreCase("sempre") || (mode.equalsIgnoreCase("primeira-vez") && !p.hasPlayedBefore());
         if (go) org.bukkit.Bukkit.getScheduler().runTaskLater(pl, () -> pl.lobby().sendTo(p), 10L);

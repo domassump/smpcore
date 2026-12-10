@@ -10,7 +10,7 @@ import java.io.File;
 
 public final class SMPPlugin extends JavaPlugin {
     public static final String PREFIX = "&8[&6SMP&8] ";
-    public static final int CONFIG_VERSION = 3;
+    public static final int CONFIG_VERSION = 4;
     private static SMPPlugin inst;
 
     private DataStore data;
@@ -23,6 +23,9 @@ public final class SMPPlugin extends JavaPlugin {
     private Ah ah;
     private Rtp rtp;
     private Lobby lobby;
+    private Vip vip;
+    private Combat combat;
+    private Afk afk;
 
     public static SMPPlugin get() {
         return inst;
@@ -38,6 +41,9 @@ public final class SMPPlugin extends JavaPlugin {
     public Ah ah() { return ah; }
     public Rtp rtp() { return rtp; }
     public Lobby lobby() { return lobby; }
+    public Vip vip() { return vip; }
+    public Combat combat() { return combat; }
+    public Afk afk() { return afk; }
 
     @Override
     public void onEnable() {
@@ -53,15 +59,19 @@ public final class SMPPlugin extends JavaPlugin {
         ah.load();
         rtp = new Rtp(this);
         lobby = new Lobby(this);
+        vip = new Vip(this);
+        combat = new Combat(this);
+        afk = new Afk(this);
 
         Bukkit.getPluginManager().registerEvents(new GameListener(this), this);
         Bukkit.getPluginManager().registerEvents(new MenuListener(this), this);
         Bukkit.getPluginManager().registerEvents(pick, this);
         Bukkit.getPluginManager().registerEvents(lobby, this);
+        Bukkit.getPluginManager().registerEvents(combat, this);
 
         Commands c = new Commands(this);
         for (String n : new String[]{"money", "pay", "eco", "rank", "sethome", "home", "delhome", "homes",
-                "shop", "sell", "kit", "smp", "spawn", "pvp", "rtp", "ah", "vender"}) {
+                "shop", "sell", "kit", "smp", "spawn", "pvp", "rtp", "ah", "vender", "perfil", "afk", "vip"}) {
             PluginCommand pc = getCommand(n);
             if (pc != null) {
                 pc.setExecutor(c);
@@ -76,7 +86,11 @@ public final class SMPPlugin extends JavaPlugin {
         Bukkit.getScheduler().runTaskTimer(this, () -> {
             for (Player p : Bukkit.getOnlinePlayers()) data.get(p).playSeconds++;
             board.tick();
+            combat.tick();
+            afk.tick();
         }, 20L, 20L);
+        // assinaturas vencidas (VIP/PLUS/ELITE)
+        Bukkit.getScheduler().runTaskTimer(this, () -> vip.tick(), 600L, 600L);
         // picaretas vencidas
         Bukkit.getScheduler().runTaskTimer(this, () -> pick.scan(), 100L, 200L);
         // leilão: anúncios vencidos

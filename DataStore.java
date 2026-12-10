@@ -18,6 +18,7 @@ public final class DataStore {
     public String spawn;
     /** O lobby já foi construído? */
     public boolean lobbyBuilt;
+    public boolean afkBuilt;
 
     public DataStore(SMPPlugin plugin) {
         this.plugin = plugin;
@@ -30,6 +31,7 @@ public final class DataStore {
         YamlConfiguration y = YamlConfiguration.loadConfiguration(file);
         spawn = y.getString("spawn");
         lobbyBuilt = y.getBoolean("lobbyBuilt", false);
+        afkBuilt = y.getBoolean("afkBuilt", false);
         ConfigurationSection players = y.getConfigurationSection("players");
         if (players == null) return;
         for (String key : players.getKeys(false)) {
@@ -47,10 +49,14 @@ public final class DataStore {
             d.rank = r == null ? Rank.NORMAL : r;
             d.playSeconds = s.getLong("playSeconds", 0);
             d.sellEarned = s.getLong("sellEarned", 0);
+            d.afkPoints = s.getLong("afkPoints", 0);
+            d.rankExpires = s.getLong("rankExpires", 0);
             ConfigurationSection h = s.getConfigurationSection("homes");
             if (h != null) for (String k : h.getKeys(false)) d.homes.put(k, h.getString(k, ""));
             ConfigurationSection m = s.getConfigurationSection("missions");
             if (m != null) for (String k : m.getKeys(false)) d.missions.put(k, m.getLong(k));
+            ConfigurationSection mb = s.getConfigurationSection("missionBase");
+            if (mb != null) for (String k : mb.getKeys(false)) d.missionBase.put(k, mb.getLong(k));
             ConfigurationSection kn = s.getConfigurationSection("kitNext");
             if (kn != null) for (String k : kn.getKeys(false)) d.kitNext.put(k, kn.getLong(k));
             map.put(id, d);
@@ -61,6 +67,7 @@ public final class DataStore {
         YamlConfiguration y = new YamlConfiguration();
         if (spawn != null) y.set("spawn", spawn);
         y.set("lobbyBuilt", lobbyBuilt);
+        y.set("afkBuilt", afkBuilt);
         for (PlayerData d : map.values()) {
             String p = "players." + d.id + ".";
             y.set(p + "name", d.name);
@@ -68,6 +75,9 @@ public final class DataStore {
             y.set(p + "rank", d.rank.name());
             y.set(p + "playSeconds", d.playSeconds);
             y.set(p + "sellEarned", d.sellEarned);
+            y.set(p + "afkPoints", d.afkPoints);
+            y.set(p + "rankExpires", d.rankExpires);
+            for (Map.Entry<String, Long> e : d.missionBase.entrySet()) y.set(p + "missionBase." + e.getKey(), e.getValue());
             for (Map.Entry<String, String> e : d.homes.entrySet()) y.set(p + "homes." + e.getKey(), e.getValue());
             for (Map.Entry<String, Long> e : d.missions.entrySet()) y.set(p + "missions." + e.getKey(), e.getValue());
             for (Map.Entry<String, Long> e : d.kitNext.entrySet()) y.set(p + "kitNext." + e.getKey(), e.getValue());
@@ -90,6 +100,10 @@ public final class DataStore {
         }
         d.name = p.getName();
         return d;
+    }
+
+    public java.util.Collection<PlayerData> all() {
+        return map.values();
     }
 
     public PlayerData peek(UUID id) {

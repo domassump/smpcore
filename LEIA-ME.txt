@@ -1,27 +1,29 @@
-ATUALIZACAO 1.2.0 do SMPCore
+ATUALIZACAO 1.3.0 do SMPCore
 
 NOVIDADES
-- Loja: ao clicar num item abre "Quantos voce quer?" com botoes +1 / +8 / +32 / +64 / Maximo,
-  depois "Voce quer realmente comprar?" (Confirmar / Cancelar). Ferramentas e armaduras vao direto
-  para a confirmacao (sem escolher quantidade). Os precos agora sao POR UNIDADE.
-- /spawn agora leva para um LOBBY (criado sozinho) com paineis mostrando os comandos.
-  O /setspawn foi removido. Quem entra pela 1a vez ja cai no lobby.
-- Rank/tag DONO ([DONO] em vermelho): /rank set SEU_NICK dono
-- /rtp: escolhe Mundo normal, Nether ou End e teleporta para um lugar aleatorio seguro.
-- /sell agora vende QUALQUER item (os que nao estao na lista pagam R$ 1 cada; mude em vender-padrao).
-- /ah (leilao) e /vender <preco> (anuncia o item da mao). Taxa de 5% pro vendedor, anuncio expira em 48h
-  e o item volta. /ah meus mostra os seus anuncios. /ah diamante filtra por nome.
-  OBS: /vender agora e o anuncio no leilao; para vender no menu use /sell.
+- TODOS os kits agora exigem missoes (Iniciante, VIP, PLUS, ELITE e os 2 de Netherite).
+  Nos kits diarios, ao resgatar as missoes RECOMECAM para o proximo resgate.
+- /afk : leva para uma area AFK (no lobby) onde ninguem ataca ninguem. 1 ponto por minuto.
+  Com 100 pontos: /afk loja -> escolhe o spawner (zumbi, esqueleto, aranha, creeper, porco, vaca,
+  galinha, ovelha, blaze, golem, enderman, bruxa). /afk de novo para sair. /afk pontos mostra o saldo.
+- /vip dar <jogador> <vip|plus|elite|dono> <tempo|perm>   (so admin)
+      tempo: 90min, 12h, 30d, 2sem, 1mes, 1ano  ou  perm (permanente)
+  /vip tirar <jogador>      /vip ver <jogador>
+  Quando o tempo acaba o jogador volta sozinho para o rank Normal. Dar o mesmo rank de novo SOMA o tempo.
+- /perfil [jogador] : cabeca do jogador + tempo jogado, money, rank, tempo da assinatura
+  (ou "Permanente") e pontos AFK.
+- Tempo de combate de 30 segundos: depois de bater/apanhar de outro jogador ficam bloqueados
+  /shop /pvp /ah /kit /rtp /home /spawn /afk. Aparece a contagem na tela.
+  Lista e tempo editaveis no config.yml (secao combate).
 
-PASSO A PASSO
+COMO ATUALIZAR
 1) Extraia este zip: vai aparecer a pasta "src" e o arquivo "build.gradle".
 2) GitHub (repositorio smpcore): Add file > Upload files. Arraste a pasta "src" e o "build.gradle"
    (os de DENTRO desta pasta, nao o zip). Commit changes.
 3) Aba Actions: espere ficar verde, abra a execucao do TOPO, baixe "smpcore-jar".
-   Dentro: SMPCore-1.2.0.jar (o que NAO tem -sources no nome).
-4) No servidor: digite  stop  na janela preta e espere fechar.
-5) Na pasta plugins: APAGUE o SMPCore-1.1.0.jar (ou o 1.0.0) e coloque o SMPCore-1.2.0.jar.
+   Dentro: SMPCore-1.3.0.jar (o que NAO tem -sources no nome).
+4) No servidor: digite  stop  e espere fechar.
+5) Na pasta plugins: APAGUE o SMPCore antigo e coloque o SMPCore-1.3.0.jar.
 6) Abra o iniciar.bat. A config antiga vira config_antigo.yml e a nova e criada sozinha.
-   Dinheiro, ranks e homes NAO se perdem (ficam no dados.yml).
-7) Entre no jogo e digite /spawn para ver o lobby. Depois teste /rtp, /shop, /vender 1000, /ah.
-   Para se dar a tag: no console  rank set SEU_NICK dono
+   Dinheiro, ranks e homes NAO se perdem.
+7) Teste: /perfil, /kit, /afk, /afk loja e, no console, vip dar SEU_NICK elite 7d

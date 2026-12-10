@@ -68,6 +68,11 @@ public final class Lobby implements Listener {
             pl.data().lobbyBuilt = true;
             pl.data().save();
         }
+        if (!pl.data().afkBuilt) {
+            buildAfk();
+            pl.data().afkBuilt = true;
+            pl.data().save();
+        }
         Bukkit.getScheduler().runTaskTimer(pl, () -> {
             if (world != null) {
                 world.setTime(6000);
@@ -108,7 +113,9 @@ public final class Lobby implements Listener {
     public void rebuild() {
         if (world == null) return;
         build();
+        buildAfk();
         pl.data().lobbyBuilt = true;
+        pl.data().afkBuilt = true;
         pl.data().save();
     }
 
@@ -147,6 +154,51 @@ public final class Lobby implements Listener {
         text(0.5, 71.0, -9.5, pl.getConfig().getStringList("lobby.painel-titulo"));
         text(-8.5, 68.0, -6.5, pl.getConfig().getStringList("lobby.painel-comandos"));
         text(9.5, 68.0, -6.5, pl.getConfig().getStringList("lobby.painel-dicas"));
+    }
+
+    // ------------------------------------------------------------ área AFK (x = 200)
+    private static final int AFK_X = 200;
+
+    public Location afkLocation() {
+        return world == null ? null : new Location(world, AFK_X + 0.5, 65, 0.5, 0f, 0f);
+    }
+
+    public boolean inAfk(Location l) {
+        return world != null && l != null && l.getWorld() != null && l.getWorld().equals(world)
+                && Math.abs(l.getX() - AFK_X) <= 11 && Math.abs(l.getZ()) <= 11;
+    }
+
+    private void buildAfk() {
+        for (Entity e : world.getEntities()) {
+            if (e.getScoreboardTags().contains("smp_afk")) e.remove();
+        }
+        final int y = 64;
+        for (int dx = -10; dx <= 10; dx++) {
+            for (int dz = -10; dz <= 10; dz++) {
+                int m = Math.max(Math.abs(dx), Math.abs(dz));
+                Material t;
+                if (m == 10) t = Material.SEA_LANTERN;
+                else if (m == 9) t = Material.DARK_PRISMARINE;
+                else t = ((dx + dz) & 1) == 0 ? Material.PRISMARINE_BRICKS : Material.PRISMARINE;
+                set(AFK_X + dx, y, dz, t);
+                for (int h = 1; h <= 8; h++) set(AFK_X + dx, y + h, dz, Material.AIR);
+                if (m == 10) {
+                    for (int h = 1; h <= 6; h++) set(AFK_X + dx, y + h, dz, Material.BARRIER);
+                }
+            }
+        }
+        List<String> lines = pl.getConfig().getStringList("afk.painel");
+        if (lines != null && !lines.isEmpty()) {
+            Component c = Txt.c(String.join("\n", lines));
+            world.spawn(new Location(world, AFK_X + 0.5, 68.0, -6.5), TextDisplay.class, td -> {
+                td.text(c);
+                td.setBillboard(Display.Billboard.CENTER);
+                td.setAlignment(TextDisplay.TextAlignment.CENTER);
+                td.setBackgroundColor(Color.fromARGB(120, 0, 0, 0));
+                td.setLineWidth(400);
+                td.addScoreboardTag("smp_afk");
+            });
+        }
     }
 
     private void set(int x, int y, int z, Material m) {

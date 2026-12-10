@@ -20,7 +20,8 @@ public final class MenuListener implements Listener {
 
     private static boolean locked(InventoryHolder h) {
         return h instanceof Menus.ShopHolder || h instanceof Menus.KitHolder || h instanceof Menus.BuyHolder
-                || h instanceof Menus.AhHolder || h instanceof Menus.RtpHolder;
+                || h instanceof Menus.AhHolder || h instanceof Menus.RtpHolder || h instanceof Menus.ProfileHolder
+                || h instanceof Menus.AfkHolder;
     }
 
     private void click(Player p) {
@@ -58,6 +59,7 @@ public final class MenuListener implements Listener {
             if (id == null) return;
             KitManager.Kit k = pl.kits().get(id);
             if (k == null) return;
+            if (pl.combat().blocked(p)) return;
             String err = pl.kits().claim(p, pl.data().get(p), k);
             if (err != null) {
                 p.sendMessage(Txt.c(SMPPlugin.PREFIX + err));
@@ -90,6 +92,12 @@ public final class MenuListener implements Listener {
                     Menus.openBuyAh(p, l, ah.page);
                 }
             }
+
+        } else if (h instanceof Menus.AfkHolder ah2) {
+            org.bukkit.entity.EntityType t = ah2.slots.get(slot);
+            if (t == null) return;
+            pl.afk().exchange(p, t);
+            Menus.openAfkShop(p);
 
         } else if (h instanceof Menus.RtpHolder) {
             String key = slot == 11 ? "overworld" : slot == 13 ? "nether" : slot == 15 ? "end" : null;
@@ -134,6 +142,7 @@ public final class MenuListener implements Listener {
         if (!confirm) return;
 
         if (h.listing != null) {
+            if (pl.combat().blocked(p)) return;
             pl.ah().buy(p, h.listing.id);
             pl.ah().open(p, h.ahPage, null, false);
             return;
@@ -142,6 +151,7 @@ public final class MenuListener implements Listener {
     }
 
     private void confirmShop(Player p, Menus.BuyHolder h) {
+        if (pl.combat().blocked(p)) return;
         PlayerData d = pl.data().get(p);
         Shop.Entry en = h.entry;
         long total = h.total();

@@ -9,6 +9,8 @@ import org.bukkit.inventory.Inventory;
 import org.bukkit.inventory.InventoryHolder;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.meta.ItemMeta;
+import org.bukkit.inventory.meta.SkullMeta;
+import org.bukkit.entity.EntityType;
 
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -55,6 +57,25 @@ public final class Menus {
     }
 
     public static final class RtpHolder implements InventoryHolder {
+        public Inventory inv;
+
+        @Override
+        public Inventory getInventory() {
+            return inv;
+        }
+    }
+
+    public static final class ProfileHolder implements InventoryHolder {
+        public Inventory inv;
+
+        @Override
+        public Inventory getInventory() {
+            return inv;
+        }
+    }
+
+    public static final class AfkHolder implements InventoryHolder {
+        public final Map<Integer, EntityType> slots = new HashMap<>();
         public Inventory inv;
 
         @Override
@@ -306,6 +327,64 @@ public final class Menus {
         inv.setItem(11, Items.icon(Material.GRASS_BLOCK, "&a&lMundo normal", List.of("&7Teleporte aleatório", "", "&eClique para ir")));
         inv.setItem(13, Items.icon(Material.NETHERRACK, "&c&lNether", List.of("&7Teleporte aleatório", "", "&eClique para ir")));
         inv.setItem(15, Items.icon(Material.END_STONE, "&d&lEnd", List.of("&7Teleporte aleatório (ilhas externas)", "", "&eClique para ir")));
+        p.openInventory(inv);
+    }
+
+    // ============================================================ PERFIL
+    public static void openProfile(Player viewer, PlayerData d) {
+        SMPPlugin pl = SMPPlugin.get();
+        ProfileHolder h = new ProfileHolder();
+        Inventory inv = Bukkit.createInventory(h, 27, Txt.c("&8Perfil &7- &f" + d.name));
+        h.inv = inv;
+        ItemStack filler = Items.icon(Material.GRAY_STAINED_GLASS_PANE, "&r", List.of());
+        for (int i = 0; i < 27; i++) inv.setItem(i, filler);
+
+        String tempo = Money.timeLong(d.playSeconds);
+        String assin = pl.vip().remainingText(d);
+        ItemStack head = new ItemStack(Material.PLAYER_HEAD);
+        SkullMeta sm = (SkullMeta) head.getItemMeta();
+        sm.setOwningPlayer(Bukkit.getOfflinePlayer(d.id));
+        sm.displayName(Txt.item(d.rank.tag() + "&f&l" + d.name));
+        List<Component> lore = new ArrayList<>();
+        lore.add(Txt.item(""));
+        lore.add(Txt.item("&7Tempo jogado: &f" + tempo));
+        lore.add(Txt.item("&7Money: &a" + Money.full(d.money)));
+        lore.add(Txt.item("&7Rank: " + d.rank.colored()));
+        lore.add(Txt.item("&7Assinatura: " + assin));
+        lore.add(Txt.item("&7Pontos AFK: &b" + d.afkPoints));
+        sm.lore(lore);
+        head.setItemMeta(sm);
+        inv.setItem(13, head);
+
+        inv.setItem(11, Items.icon(Material.CLOCK, "&eTempo jogado", List.of("&f" + tempo)));
+        inv.setItem(15, Items.icon(Material.GOLD_INGOT, "&6Money", List.of("&a" + Money.full(d.money))));
+        inv.setItem(22, Items.icon(Material.NAME_TAG, "&dAssinatura", List.of("&7Rank: " + d.rank.colored(), "&7Tempo: " + assin)));
+        viewer.openInventory(inv);
+    }
+
+    // ============================================================ LOJA AFK
+    public static void openAfkShop(Player p) {
+        SMPPlugin pl = SMPPlugin.get();
+        PlayerData d = pl.data().get(p);
+        int cost = pl.getConfig().getInt("afk.custo-spawner", 100);
+        AfkHolder h = new AfkHolder();
+        Inventory inv = Bukkit.createInventory(h, 36, Txt.c("&8Loja AFK &7| &b" + d.afkPoints + " pontos"));
+        h.inv = inv;
+        int i = 0;
+        for (String name : pl.getConfig().getStringList("afk.spawners")) {
+            if (i >= GRID.length) break;
+            EntityType t = Afk.type(name);
+            if (t == null) continue;
+            Material egg = Material.matchMaterial(t.getKey().getKey().toUpperCase(Locale.ROOT) + "_SPAWN_EGG");
+            if (egg == null) egg = Material.SPAWNER;
+            inv.setItem(GRID[i], Items.icon(egg, "&6Spawner de " + pretty(t.getKey().getKey()),
+                    List.of("&7Custo: &b" + cost + " pontos", "&7Seus pontos: &f" + d.afkPoints, "",
+                            d.afkPoints >= cost ? "&eClique para trocar" : "&cPontos insuficientes")));
+            h.slots.put(GRID[i], t);
+            i++;
+        }
+        inv.setItem(31, Items.icon(Material.CLOCK, "&bComo ganhar pontos",
+                List.of("&7Fique na área &f/afk", "&7+1 ponto por minuto")));
         p.openInventory(inv);
     }
 
